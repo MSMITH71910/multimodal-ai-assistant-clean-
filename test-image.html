@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Image Upload</title>
+</head>
+<body>
+    <h1>Test Image Analysis</h1>
+    <form id="imageForm" enctype="multipart/form-data">
+        <input type="file" id="imageInput" accept="image/*" required>
+        <input type="text" id="promptInput" placeholder="Enter prompt" value="Describe this image in detail">
+        <button type="submit">Analyze Image</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('imageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const imageFile = document.getElementById('imageInput').files[0];
+            const prompt = document.getElementById('promptInput').value;
+            
+            if (!imageFile) {
+                alert('Please select an image');
+                return;
+            }
+            
+            formData.append('image', imageFile);
+            formData.append('prompt', prompt);
+            formData.append('provider', 'openai');
+            
+            document.getElementById('result').innerHTML = 'Processing...';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/image', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('result').innerHTML = `
+                        <h3>Analysis Result:</h3>
+                        <div style="white-space: pre-wrap; background: #f5f5f5; padding: 10px; border-radius: 5px;">
+                            ${data.response}
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('result').innerHTML = `
+                        <h3>Error:</h3>
+                        <div style="color: red;">${data.error}</div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h3>Error:</h3>
+                    <div style="color: red;">${error.message}</div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

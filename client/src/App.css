@@ -1,0 +1,53 @@
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+  gap: 20px;
+}
+
+.chat-container {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.input-controls {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0 10px;
+    gap: 15px;
+  }
+  
+  .input-controls {
+    gap: 15px;
+    padding: 15px 0;
+  }
+  
+  .chat-container {
+    border-radius: 15px;
+    min-height: 400px;
+  }
+}
